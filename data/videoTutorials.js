@@ -1083,7 +1083,7 @@ module.exports = [
 
   {
     name: "Flutter",
-    hebrewName: "פלוטר",
+    hebrewName: "פלאטר",
     category: "framework",
     officialSite: "https://flutter.dev/",
     videoTutorials: [
@@ -1224,7 +1224,7 @@ module.exports = [
 
   {
     name: "Rust",
-    hebrewName: "רוסט",
+    hebrewName: "ראסט",
     category: "programming language",
     officialSite: "https://www.rust-lang.org/",
     videoTutorials: [
