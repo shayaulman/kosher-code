@@ -114,6 +114,7 @@
 import VideoCard from "~/components/VideoCard";
 import PlaylistCard from "~/components/PlaylistCard";
 import AppIcon from "~/components/UI/AppIcon";
+import createSlug from "~/utils/slugify";
 export default {
   components: {
     VideoCard,
@@ -160,8 +161,9 @@ export default {
       if (this.currentPage + 1 > this.$page.videos.pageInfo.totalPages) {
         $state.complete();
       } else {
+        const slug = createSlug(this.$context.technology);
         const { data } = await this.$fetch(
-          `/video-tutorials/${this.$context.technology}/${this.currentPage + 1}`
+          `/video-tutorials/${slug}/${this.currentPage + 1}`
         );
         if (data.videos.edges.length) {
           this.currentPage = data.videos.pageInfo.currentPage;

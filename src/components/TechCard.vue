@@ -4,7 +4,7 @@
   >
     <div class="pt-2 px-5 flex-grow">
       <g-link
-        :to="`/video-tutorials/${name.toLowerCase()}`"
+        :to="tutorialPath"
         :style="`color: ${color}`"
         class="text-center flex flex-col justify-between h-full"
       >
@@ -56,6 +56,7 @@
 import AppIcon from "~/components/UI/AppIcon";
 import ExternalIcon from "~/components/UI/ExternalIcon";
 import YoutubeIcon from "~/components/UI/YoutubeIcon";
+import createSlug from "~/utils/slugify";
 export default {
   props: {
     name: String,
@@ -81,6 +82,12 @@ export default {
       return {
         "--color-hover": this.color,
       };
+    },
+    tutorialPath() {
+      if (!this.name) return '/video-tutorials';
+      
+      const slug = createSlug(this.name);
+      return `/video-tutorials/${slug}`;
     },
   },
 };

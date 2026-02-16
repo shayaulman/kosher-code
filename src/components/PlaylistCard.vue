@@ -2,7 +2,7 @@
   <g-link
     @mouseenter.native="hover = true"
     @mouseleave.native="hover = false"
-    :to="`video-tutorials/playlists/${name.replace(' ', '-').toLowerCase()}`"
+    :to="playlistPath"
     class="m-3"
   >
     <section
@@ -71,6 +71,7 @@ import IsraelFlagIcon from "~/components/UI/IsraelFlagIcon";
 import { formatDistance } from "date-fns";
 import { format } from "date-fns";
 import { he } from "date-fns/locale";
+import createSlug from "~/utils/slugify";
 
 export default {
   props: {
@@ -115,6 +116,11 @@ export default {
 
     amountDirection() {
       return this.hebrewName.length === 0 ? "right-0" : "left-0";
+    },
+
+    playlistPath() {
+      const slug = createSlug(this.name);
+      return `video-tutorials/playlists/${slug}`;
     },
   },
 };

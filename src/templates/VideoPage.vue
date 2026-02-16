@@ -6,7 +6,7 @@
       >
         <g-link
           :title="`${$context.name}-חזור ל`"
-          :to="`video-tutorials/${$context.name}`"
+          :to="backPath"
         >
           <div class="p-8">
             <app-icon
@@ -69,6 +69,7 @@
 <script>
 import AppLoader from "~/components/UI/AppLoader";
 import AppIcon from "~/components/UI/AppIcon";
+import createSlug from "~/utils/slugify";
 export default {
   components: {
     AppLoader,
@@ -87,6 +88,10 @@ export default {
     },
     direction() {
       return this.isHebrew ? "rtl" : "ltr";
+    },
+    backPath() {
+      const slug = createSlug(this.$context.name);
+      return `video-tutorials/${slug}`;
     },
 
     description() {
