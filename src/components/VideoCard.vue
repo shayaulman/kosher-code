@@ -2,7 +2,7 @@
   <g-link
     @mouseenter.native="hover = true"
     @mouseleave.native="hover = false"
-    :to="`video-tutorials/${category}/${id}`"
+    :to="videoPath"
     class="m-2"
   >
     <section
@@ -50,6 +50,7 @@ import IsraelFlagIcon from "~/components/UI/IsraelFlagIcon";
 import { formatDistance } from "date-fns";
 import { format } from "date-fns";
 import { he } from "date-fns/locale";
+import createSlug from "~/utils/slugify";
 
 export default {
   props: {
@@ -103,6 +104,11 @@ export default {
 
     direction() {
       return this.doesContainHebrewLetters([this.title]) ? "rtl" : "ltr";
+    },
+
+    videoPath() {
+      const slug = createSlug(this.category);
+      return `video-tutorials/${slug}/${this.id}`;
     },
   },
 };

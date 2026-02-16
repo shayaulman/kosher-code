@@ -5,6 +5,7 @@ const redditChannels = require("./data/redditChannels");
 const podcasts = require("./data/podcasts");
 const blogs = require("./data/blogs");
 const learningPlatforms = require("./data/learningPlatforms");
+const createSlug = require("./src/utils/slugify");
 
 let id_list = videoTutorials.map((tech) =>
   tech.videoTutorials.map((video) => video.url)
@@ -131,8 +132,9 @@ module.exports = function(api) {
 
     data.allVideo.edges.forEach(({ node }) => {
       if (node.category !== "playlist") {
+        const SLUG_NAME = createSlug(node.name);
         createPage({
-          path: `/video-tutorials/${node.name}/${node.id}`,
+          path: `/video-tutorials/${SLUG_NAME}/${node.id}`,
           component: "./src/templates/VideoPage.vue",
           context: {
             id: node.id,
@@ -149,8 +151,9 @@ module.exports = function(api) {
 
     videoTutorials.forEach((category) => {
       if (category.category !== "playlist") {
+        const SLUG_NAME = createSlug(category.name);
         createPage({
-          path: `/video-tutorials/${category.name.toLowerCase()}`,
+          path: `/video-tutorials/${SLUG_NAME}`,
           component: "./src/templates/TechnologyPage.vue",
           context: {
             technology: category.name.toLowerCase(),
@@ -161,9 +164,9 @@ module.exports = function(api) {
           },
         });
       } else if (category.category === "playlist") {
-        const PRETTY_PATH = category.name.replace(" ", "-").toLowerCase();
+        const SLUG_NAME = createSlug(category.name);
         createPage({
-          path: `/video-tutorials/playlists/${PRETTY_PATH}`,
+          path: `/video-tutorials/playlists/${SLUG_NAME}`,
           component: "./src/templates/PlaylistPage.vue",
           context: {
             name: category.name.toLowerCase(),
